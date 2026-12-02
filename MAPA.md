@@ -1,7 +1,6 @@
 # Mapa do projeto
 
 | Camada | Arquivos |
-|---|---|
 | **Núcleo ** | `js/automaton.js`, `js/execution.js` |
 | Agregador | `js/engine.js` |
 | Dados | `*.json`, `js/examples.js` |
