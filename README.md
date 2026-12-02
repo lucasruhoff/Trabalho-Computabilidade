@@ -1,2 +1,0 @@
-# Trabalho-Computabilidade
-Grupo-h
