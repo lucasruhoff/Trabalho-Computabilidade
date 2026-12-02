@@ -10,7 +10,6 @@
   'use strict';
   const { EPS, MAX_NODES, buildDelta, epsClosure } = AF;
 
-  //parte mais importante
   function createRun(a, texto, maxNodes) {
     const limit = maxNodes || MAX_NODES;
     const input = Array.from(texto);
@@ -21,9 +20,7 @@
 
     function successors(state, pos) {
       const out = [];
-
       for (const t of delta(state, EPS)) out.push({ to: t, via: EPS, pos });
-
       if (pos < n) for (const t of delta(state, input[pos])) out.push({ to: t, via: input[pos], pos: pos + 1 });
       return out;
     }
@@ -31,9 +28,7 @@
     function make(parent, state, pos, via, born) {
       const node = { id: nodes.length, parent, state, pos, via, born, status: 'active', children: [] };
       nodes.push(node);
-
       if (pos === n && finais.has(state)) node.status = 'accept';
-
       else {
         let loop = false;
         for (let p = parent; p !== null; p = nodes[p].parent) {
@@ -42,7 +37,6 @@
         if (loop) node.status = 'loop';
         else if (successors(state, pos).length === 0) node.status = pos === n ? 'reject' : 'dead';
       }
-      
       return node;
     }
 
@@ -71,7 +65,7 @@
     }
     return { input, nodes, steps, result, truncated };
   }
-  // 
+
   function pathTo(run, id) {
     const out = [];
     for (let n = run.nodes[id]; n; n = n.parent === null ? null : run.nodes[n.parent]) out.push(n);
