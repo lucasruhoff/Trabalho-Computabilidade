@@ -1,12 +1,17 @@
 # Mapa do projeto
 
-| Camada | Arquivos |
-| **Núcleo ** | `js/automaton.js`, `js/execution.js` |
+| Núcleo | `js/automaton.js`, `js/execution.js` |
+
 | Agregador | `js/engine.js` |
+
 | Dados | `*.json`, `js/examples.js` |
+
 | Salvar/abrir | `js/json.js` |
+
 | Layout | `js/layout.js` |
+
 | Interface | `js/app.js` |
+
 | Desenho | `js/graph.js`, `js/tree.js` |
 
 execution.js:
