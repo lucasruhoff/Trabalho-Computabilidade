@@ -1,17 +1,16 @@
 # Mapa do projeto
 
-| Camada | Arquivos | Precisa saber? |
+| Camada | Arquivos |
 |---|---|---|
-| **Núcleo (matéria)** | `js/automaton.js`, `js/execution.js` | **SIM** |
-| Agregador | `js/engine.js` | Ignore |
-| Dados | `*.json`, `js/examples.js` | Ignore |
-| Salvar/abrir | `js/json.js` | Ignore |
-| Layout | `js/layout.js` | Ignore |
-| Interface | `js/app.js` | Só por alto |
-| Desenho | `js/graph.js`, `js/tree.js` | Ignore |
+| **Núcleo ** | `js/automaton.js`, `js/execution.js` |
+| Agregador | `js/engine.js` |
+| Dados | `*.json`, `js/examples.js` |
+| Salvar/abrir | `js/json.js` |
+| Layout | `js/layout.js` |
+| Interface | `js/app.js` |
+| Desenho | `js/graph.js`, `js/tree.js` |
 
-## O que a matéria cobra (está tudo em `execution.js`)
-
+execution.js:
 - `buildDelta(a)` — função de transição δ como `Map`
 - `epsClosure(a, estados)` — fecho-ε por BFS
 - `createRun(a, w)` — árvore de execução em largura (todos os caminhos)
