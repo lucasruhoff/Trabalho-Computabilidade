@@ -1,0 +1,112 @@
+{
+  "versao": 1,
+  "tipo": "AFND-ε",
+  "nome": "Nº par de a's OU termina em b",
+  "descricao": "AFND-ε. União de dois autômatos: o ramo p conta a's (par), o ramo r adivinha o último símbolo b. O estado inicial escolhe um dos dois por transições ε.",
+  "alfabeto": [
+    "a",
+    "b"
+  ],
+  "estados": [
+    {
+      "nome": "q0",
+      "x": 70,
+      "y": 150
+    },
+    {
+      "nome": "p0",
+      "x": 250,
+      "y": 70
+    },
+    {
+      "nome": "p1",
+      "x": 430,
+      "y": 70
+    },
+    {
+      "nome": "r0",
+      "x": 250,
+      "y": 240
+    },
+    {
+      "nome": "r1",
+      "x": 430,
+      "y": 240
+    }
+  ],
+  "inicial": "q0",
+  "finais": [
+    "p0",
+    "r1"
+  ],
+  "transicoes": [
+    {
+      "de": "q0",
+      "simbolo": "ε",
+      "para": [
+        "p0",
+        "r0"
+      ]
+    },
+    {
+      "de": "p0",
+      "simbolo": "a",
+      "para": [
+        "p1"
+      ]
+    },
+    {
+      "de": "p0",
+      "simbolo": "b",
+      "para": [
+        "p0"
+      ]
+    },
+    {
+      "de": "p1",
+      "simbolo": "a",
+      "para": [
+        "p0"
+      ]
+    },
+    {
+      "de": "p1",
+      "simbolo": "b",
+      "para": [
+        "p1"
+      ]
+    },
+    {
+      "de": "r0",
+      "simbolo": "a",
+      "para": [
+        "r0"
+      ]
+    },
+    {
+      "de": "r0",
+      "simbolo": "b",
+      "para": [
+        "r0",
+        "r1"
+      ]
+    }
+  ],
+  "sentencas": {
+    "aceitas": [
+      "",
+      "aa",
+      "ab",
+      "aab",
+      "bb",
+      "abaab",
+      "aba"
+    ],
+    "rejeitadas": [
+      "a",
+      "aaa",
+      "abaa",
+      "ba"
+    ]
+  }
+}

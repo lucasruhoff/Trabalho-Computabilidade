@@ -1,0 +1,690 @@
+{
+  "versao": 1,
+  "tipo": "AFND-ε",
+  "nome": "Números reais (sinal e notação científica opcionais)",
+  "descricao": "AFND-ε. Reconhece [+|-]? (dígitos+ [. dígitos*] | . dígitos+) ([eE] [+|-]? dígitos+)?  q0: início - q1: após sinal - q2: parte inteira - q3: ponto após inteiro - q4: ponto inicial - q5: parte fracionária - q6: após e/E - q7: após sinal do expoente - q8: dígitos do expoente.",
+  "alfabeto": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "+",
+    "-",
+    ".",
+    "e",
+    "E"
+  ],
+  "estados": [
+    {
+      "nome": "q0",
+      "x": 70,
+      "y": 170
+    },
+    {
+      "nome": "q1",
+      "x": 210,
+      "y": 170
+    },
+    {
+      "nome": "q2",
+      "x": 360,
+      "y": 70
+    },
+    {
+      "nome": "q4",
+      "x": 360,
+      "y": 270
+    },
+    {
+      "nome": "q3",
+      "x": 520,
+      "y": 70
+    },
+    {
+      "nome": "q5",
+      "x": 520,
+      "y": 270
+    },
+    {
+      "nome": "q6",
+      "x": 690,
+      "y": 170
+    },
+    {
+      "nome": "q7",
+      "x": 830,
+      "y": 170
+    },
+    {
+      "nome": "q8",
+      "x": 970,
+      "y": 170
+    }
+  ],
+  "inicial": "q0",
+  "finais": [
+    "q2",
+    "q3",
+    "q5",
+    "q8"
+  ],
+  "transicoes": [
+    {
+      "de": "q0",
+      "simbolo": "+",
+      "para": [
+        "q1"
+      ]
+    },
+    {
+      "de": "q0",
+      "simbolo": "-",
+      "para": [
+        "q1"
+      ]
+    },
+    {
+      "de": "q0",
+      "simbolo": "ε",
+      "para": [
+        "q1"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "0",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "1",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "2",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "3",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "4",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "5",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "6",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "7",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "8",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "9",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": ".",
+      "para": [
+        "q4"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "0",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "1",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "2",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "3",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "4",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "5",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "6",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "7",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "8",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "9",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": ".",
+      "para": [
+        "q3"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "e",
+      "para": [
+        "q6"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "E",
+      "para": [
+        "q6"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "0",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "1",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "2",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "3",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "4",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "5",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "6",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "7",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "8",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q4",
+      "simbolo": "9",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "0",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "1",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "2",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "3",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "4",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "5",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "6",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "7",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "8",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "9",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "e",
+      "para": [
+        "q6"
+      ]
+    },
+    {
+      "de": "q3",
+      "simbolo": "E",
+      "para": [
+        "q6"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "0",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "1",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "2",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "3",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "4",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "5",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "6",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "7",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "8",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "9",
+      "para": [
+        "q5"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "e",
+      "para": [
+        "q6"
+      ]
+    },
+    {
+      "de": "q5",
+      "simbolo": "E",
+      "para": [
+        "q6"
+      ]
+    },
+    {
+      "de": "q6",
+      "simbolo": "+",
+      "para": [
+        "q7"
+      ]
+    },
+    {
+      "de": "q6",
+      "simbolo": "-",
+      "para": [
+        "q7"
+      ]
+    },
+    {
+      "de": "q6",
+      "simbolo": "ε",
+      "para": [
+        "q7"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "0",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "1",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "2",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "3",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "4",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "5",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "6",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "7",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "8",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q7",
+      "simbolo": "9",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "0",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "1",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "2",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "3",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "4",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "5",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "6",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "7",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "8",
+      "para": [
+        "q8"
+      ]
+    },
+    {
+      "de": "q8",
+      "simbolo": "9",
+      "para": [
+        "q8"
+      ]
+    }
+  ],
+  "sentencas": {
+    "aceitas": [
+      "0",
+      "42",
+      "-17",
+      "+3.14",
+      ".5",
+      "5.",
+      "-0.5e10",
+      "6.02E+23",
+      "1e-9"
+    ],
+    "rejeitadas": [
+      "",
+      ".",
+      "+",
+      "1e",
+      "1.2.3",
+      "e5",
+      "--1",
+      "1e+"
+    ]
+  }
+}

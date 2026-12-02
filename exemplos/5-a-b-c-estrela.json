@@ -1,0 +1,85 @@
+{
+  "versao": 1,
+  "tipo": "AFND-ε",
+  "nome": "a* b* c* (cadeia de transições ε)",
+  "descricao": "AFND-ε. Cada bloco (a's, b's, c's) pode ser vazio graças às transições ε q0→q1→q2; o fecho-ε de q0 é {q0, q1, q2}.",
+  "alfabeto": [
+    "a",
+    "b",
+    "c"
+  ],
+  "estados": [
+    {
+      "nome": "q0",
+      "x": 90,
+      "y": 120
+    },
+    {
+      "nome": "q1",
+      "x": 270,
+      "y": 120
+    },
+    {
+      "nome": "q2",
+      "x": 450,
+      "y": 120
+    }
+  ],
+  "inicial": "q0",
+  "finais": [
+    "q2"
+  ],
+  "transicoes": [
+    {
+      "de": "q0",
+      "simbolo": "a",
+      "para": [
+        "q0"
+      ]
+    },
+    {
+      "de": "q0",
+      "simbolo": "ε",
+      "para": [
+        "q1"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "b",
+      "para": [
+        "q1"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "ε",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "c",
+      "para": [
+        "q2"
+      ]
+    }
+  ],
+  "sentencas": {
+    "aceitas": [
+      "",
+      "aabbcc",
+      "ac",
+      "bbb",
+      "c",
+      "abc"
+    ],
+    "rejeitadas": [
+      "ba",
+      "cb",
+      "abca",
+      "ccab"
+    ]
+  }
+}

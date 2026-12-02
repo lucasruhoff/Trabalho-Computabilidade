@@ -1,0 +1,433 @@
+{
+  "versao": 1,
+  "tipo": "AFND-ε",
+  "nome": "Palavras-chave (if, else, while, for, int, return, void)",
+  "descricao": "AFND-ε. O estado inicial se ramifica por transições ε em uma cadeia para cada palavra-chave; só o ramo que casa com a sentença chega ao estado final (nome_n).",
+  "alfabeto": [
+    "i",
+    "f",
+    "e",
+    "l",
+    "s",
+    "w",
+    "h",
+    "o",
+    "r",
+    "n",
+    "t",
+    "u",
+    "v",
+    "d"
+  ],
+  "estados": [
+    {
+      "nome": "q0",
+      "x": 60,
+      "y": 270
+    },
+    {
+      "nome": "if_0",
+      "x": 190,
+      "y": 60
+    },
+    {
+      "nome": "if_1",
+      "x": 280,
+      "y": 60
+    },
+    {
+      "nome": "if_2",
+      "x": 370,
+      "y": 60
+    },
+    {
+      "nome": "else_0",
+      "x": 190,
+      "y": 130
+    },
+    {
+      "nome": "else_1",
+      "x": 280,
+      "y": 130
+    },
+    {
+      "nome": "else_2",
+      "x": 370,
+      "y": 130
+    },
+    {
+      "nome": "else_3",
+      "x": 460,
+      "y": 130
+    },
+    {
+      "nome": "else_4",
+      "x": 550,
+      "y": 130
+    },
+    {
+      "nome": "while_0",
+      "x": 190,
+      "y": 200
+    },
+    {
+      "nome": "while_1",
+      "x": 280,
+      "y": 200
+    },
+    {
+      "nome": "while_2",
+      "x": 370,
+      "y": 200
+    },
+    {
+      "nome": "while_3",
+      "x": 460,
+      "y": 200
+    },
+    {
+      "nome": "while_4",
+      "x": 550,
+      "y": 200
+    },
+    {
+      "nome": "while_5",
+      "x": 640,
+      "y": 200
+    },
+    {
+      "nome": "for_0",
+      "x": 190,
+      "y": 270
+    },
+    {
+      "nome": "for_1",
+      "x": 280,
+      "y": 270
+    },
+    {
+      "nome": "for_2",
+      "x": 370,
+      "y": 270
+    },
+    {
+      "nome": "for_3",
+      "x": 460,
+      "y": 270
+    },
+    {
+      "nome": "int_0",
+      "x": 190,
+      "y": 340
+    },
+    {
+      "nome": "int_1",
+      "x": 280,
+      "y": 340
+    },
+    {
+      "nome": "int_2",
+      "x": 370,
+      "y": 340
+    },
+    {
+      "nome": "int_3",
+      "x": 460,
+      "y": 340
+    },
+    {
+      "nome": "return_0",
+      "x": 190,
+      "y": 410
+    },
+    {
+      "nome": "return_1",
+      "x": 280,
+      "y": 410
+    },
+    {
+      "nome": "return_2",
+      "x": 370,
+      "y": 410
+    },
+    {
+      "nome": "return_3",
+      "x": 460,
+      "y": 410
+    },
+    {
+      "nome": "return_4",
+      "x": 550,
+      "y": 410
+    },
+    {
+      "nome": "return_5",
+      "x": 640,
+      "y": 410
+    },
+    {
+      "nome": "return_6",
+      "x": 730,
+      "y": 410
+    },
+    {
+      "nome": "void_0",
+      "x": 190,
+      "y": 480
+    },
+    {
+      "nome": "void_1",
+      "x": 280,
+      "y": 480
+    },
+    {
+      "nome": "void_2",
+      "x": 370,
+      "y": 480
+    },
+    {
+      "nome": "void_3",
+      "x": 460,
+      "y": 480
+    },
+    {
+      "nome": "void_4",
+      "x": 550,
+      "y": 480
+    }
+  ],
+  "inicial": "q0",
+  "finais": [
+    "if_2",
+    "else_4",
+    "while_5",
+    "for_3",
+    "int_3",
+    "return_6",
+    "void_4"
+  ],
+  "transicoes": [
+    {
+      "de": "q0",
+      "simbolo": "ε",
+      "para": [
+        "if_0",
+        "else_0",
+        "while_0",
+        "for_0",
+        "int_0",
+        "return_0",
+        "void_0"
+      ]
+    },
+    {
+      "de": "if_0",
+      "simbolo": "i",
+      "para": [
+        "if_1"
+      ]
+    },
+    {
+      "de": "if_1",
+      "simbolo": "f",
+      "para": [
+        "if_2"
+      ]
+    },
+    {
+      "de": "else_0",
+      "simbolo": "e",
+      "para": [
+        "else_1"
+      ]
+    },
+    {
+      "de": "else_1",
+      "simbolo": "l",
+      "para": [
+        "else_2"
+      ]
+    },
+    {
+      "de": "else_2",
+      "simbolo": "s",
+      "para": [
+        "else_3"
+      ]
+    },
+    {
+      "de": "else_3",
+      "simbolo": "e",
+      "para": [
+        "else_4"
+      ]
+    },
+    {
+      "de": "while_0",
+      "simbolo": "w",
+      "para": [
+        "while_1"
+      ]
+    },
+    {
+      "de": "while_1",
+      "simbolo": "h",
+      "para": [
+        "while_2"
+      ]
+    },
+    {
+      "de": "while_2",
+      "simbolo": "i",
+      "para": [
+        "while_3"
+      ]
+    },
+    {
+      "de": "while_3",
+      "simbolo": "l",
+      "para": [
+        "while_4"
+      ]
+    },
+    {
+      "de": "while_4",
+      "simbolo": "e",
+      "para": [
+        "while_5"
+      ]
+    },
+    {
+      "de": "for_0",
+      "simbolo": "f",
+      "para": [
+        "for_1"
+      ]
+    },
+    {
+      "de": "for_1",
+      "simbolo": "o",
+      "para": [
+        "for_2"
+      ]
+    },
+    {
+      "de": "for_2",
+      "simbolo": "r",
+      "para": [
+        "for_3"
+      ]
+    },
+    {
+      "de": "int_0",
+      "simbolo": "i",
+      "para": [
+        "int_1"
+      ]
+    },
+    {
+      "de": "int_1",
+      "simbolo": "n",
+      "para": [
+        "int_2"
+      ]
+    },
+    {
+      "de": "int_2",
+      "simbolo": "t",
+      "para": [
+        "int_3"
+      ]
+    },
+    {
+      "de": "return_0",
+      "simbolo": "r",
+      "para": [
+        "return_1"
+      ]
+    },
+    {
+      "de": "return_1",
+      "simbolo": "e",
+      "para": [
+        "return_2"
+      ]
+    },
+    {
+      "de": "return_2",
+      "simbolo": "t",
+      "para": [
+        "return_3"
+      ]
+    },
+    {
+      "de": "return_3",
+      "simbolo": "u",
+      "para": [
+        "return_4"
+      ]
+    },
+    {
+      "de": "return_4",
+      "simbolo": "r",
+      "para": [
+        "return_5"
+      ]
+    },
+    {
+      "de": "return_5",
+      "simbolo": "n",
+      "para": [
+        "return_6"
+      ]
+    },
+    {
+      "de": "void_0",
+      "simbolo": "v",
+      "para": [
+        "void_1"
+      ]
+    },
+    {
+      "de": "void_1",
+      "simbolo": "o",
+      "para": [
+        "void_2"
+      ]
+    },
+    {
+      "de": "void_2",
+      "simbolo": "i",
+      "para": [
+        "void_3"
+      ]
+    },
+    {
+      "de": "void_3",
+      "simbolo": "d",
+      "para": [
+        "void_4"
+      ]
+    }
+  ],
+  "sentencas": {
+    "aceitas": [
+      "if",
+      "else",
+      "while",
+      "for",
+      "int",
+      "return",
+      "void"
+    ],
+    "rejeitadas": [
+      "",
+      "iff",
+      "el",
+      "whilee",
+      "ret",
+      "fo",
+      "in"
+    ]
+  }
+}
