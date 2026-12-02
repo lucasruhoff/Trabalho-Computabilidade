@@ -1,0 +1,98 @@
+{
+  "versao": 1,
+  "tipo": "AFND",
+  "nome": "Terceiro símbolo a partir do fim é 1",
+  "descricao": "AFND (sem ε). Em q0, ler \"1\" tem duas escolhas: continuar em q0 ou \"apostar\" que este é o terceiro símbolo do fim (q1). Só a aposta certa chega a q3 com a entrada esgotada.",
+  "alfabeto": [
+    "0",
+    "1"
+  ],
+  "estados": [
+    {
+      "nome": "q0",
+      "x": 90,
+      "y": 130
+    },
+    {
+      "nome": "q1",
+      "x": 250,
+      "y": 130
+    },
+    {
+      "nome": "q2",
+      "x": 410,
+      "y": 130
+    },
+    {
+      "nome": "q3",
+      "x": 570,
+      "y": 130
+    }
+  ],
+  "inicial": "q0",
+  "finais": [
+    "q3"
+  ],
+  "transicoes": [
+    {
+      "de": "q0",
+      "simbolo": "0",
+      "para": [
+        "q0"
+      ]
+    },
+    {
+      "de": "q0",
+      "simbolo": "1",
+      "para": [
+        "q0",
+        "q1"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "0",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q1",
+      "simbolo": "1",
+      "para": [
+        "q2"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "0",
+      "para": [
+        "q3"
+      ]
+    },
+    {
+      "de": "q2",
+      "simbolo": "1",
+      "para": [
+        "q3"
+      ]
+    }
+  ],
+  "sentencas": {
+    "aceitas": [
+      "100",
+      "0100",
+      "0111",
+      "110101",
+      "1111"
+    ],
+    "rejeitadas": [
+      "",
+      "1",
+      "000",
+      "011",
+      "1011",
+      "1000"
+    ]
+  }
+}

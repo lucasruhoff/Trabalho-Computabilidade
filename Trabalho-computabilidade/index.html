@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de AFND e AFND-ε</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">δ</div>
+      <div>
+        <h1>Simulador de AFND e AFND-ε</h1>
+        <p>Autômatos finitos não determinísticos · execução passo a passo</p>
+      </div>
+    </div>
+    <div class="actions">
+      <select id="sel-examples" aria-label="Carregar exemplo"><option value="">Exemplos...</option></select>
+      <button id="btn-new" class="btn">Novo</button>
+      <button id="btn-open" class="btn">Abrir...</button>
+      <button id="btn-save" class="btn primary">Salvar</button>
+      <input type="file" id="file-open" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Definição do autômato -->
+    <aside class="col left">
+      <section class="card">
+        <h2>Autômato <span id="badge-type" class="badge">AFD</span></h2>
+        <label class="field">Nome
+          <input id="in-name" type="text" autocomplete="off">
+        </label>
+        <label class="field">Alfabeto de entrada
+          <input id="in-alphabet" type="text" autocomplete="off" spellcheck="false" placeholder="ex.: a, b   ou   0-9, +, -, .">
+          <span class="hint">Símbolos de 1 caractere, separados por vírgula/espaço. Intervalos: <code>0-9</code>, <code>a-z</code>. O símbolo <code>ε</code> é reservado.</span>
+        </label>
+        <p id="desc" class="desc hidden"></p>
+      </section>
+
+      <section class="card">
+        <h2>Estados
+          <button id="btn-add-state" class="btn small">+ Estado</button>
+        </h2>
+        <div class="state-head"><span title="Estado inicial">Início</span><span>Nome</span><span title="Estado final (de aceitação)">Final</span><span></span></div>
+        <div id="states" class="states"></div>
+        <p id="states-empty" class="hint hidden">Nenhum estado ainda. Use "+ Estado" ou clique no desenho com a ferramenta "+ Estado".</p>
+      </section>
+
+      <section class="card">
+        <h2>Transições</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="list" role="tab">Lista</button>
+          <button class="tab" data-tab="table" role="tab">Tabela</button>
+        </div>
+        <div id="tab-list">
+          <form id="form-trans" class="trans-form" autocomplete="off">
+            <div class="trans-row">
+              <span class="delta">δ(</span>
+              <select id="t-from" aria-label="Estado de origem"></select>
+              <span>,</span>
+              <select id="t-sym" aria-label="Símbolo"></select>
+              <span class="delta">) =</span>
+            </div>
+            <div class="trans-row">
+              <input id="t-to" type="text" placeholder="destinos: q1, q2" aria-label="Estados de destino" spellcheck="false">
+              <button class="btn small primary" type="submit">Definir</button>
+            </div>
+            <span class="hint">Vários destinos separados por vírgula (não determinismo). Deixe vazio para remover. Símbolo <code>ε</code> = transição vazia.</span>
+          </form>
+          <ul id="trans-list" class="trans-list"></ul>
+        </div>
+        <div id="tab-table" class="hidden">
+          <div class="table-wrap"><table id="trans-table" class="trans-table"></table></div>
+          <span class="hint">Cada célula é o conjunto de destinos δ(estado, símbolo), separados por vírgula.</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Desenho e árvore -->
+    <section class="col center">
+      <section class="card graph-card">
+        <div class="card-head">
+          <h2>Diagrama</h2>
+          <div class="toolbar" role="toolbar" aria-label="Ferramentas do diagrama">
+            <button class="tool active" data-tool="select" title="Mover estados, editar transições (clique na seta). Duplo clique no estado alterna final">Mover</button>
+            <button class="tool" data-tool="state" title="Clique no fundo para criar um estado">+ Estado</button>
+            <button class="tool" data-tool="edge" title="Clique no estado de origem e depois no de destino">+ Transição</button>
+            <span class="sep"></span>
+            <button id="btn-layout" class="btn small" title="Reorganizar automaticamente">Organizar</button>
+            <button id="btn-fit" class="btn small" title="Ajustar o zoom ao desenho">Ajustar</button>
+          </div>
+        </div>
+        <div class="graph-wrap">
+          <svg id="graph" role="img" aria-label="Diagrama do autômato"></svg>
+          <div id="graph-hint" class="graph-hint"></div>
+          <div class="legend">
+            <span><i class="lg start"></i>inicial</span>
+            <span><i class="lg final"></i>final</span>
+            <span><i class="lg act"></i>estado ativo</span>
+            <span><i class="lg acc"></i>aceita</span>
+            <span><i class="lg dead"></i>ramo encerrado</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tree-card">
+        <div class="card-head">
+          <h2>Árvore de execução</h2>
+          <div class="legend inline">
+            <span><i class="lg act"></i>ativo</span>
+            <span><i class="lg acc"></i>aceita</span>
+            <span><i class="lg dead"></i>travou / rejeitou</span>
+            <span><i class="lg loop"></i>ciclo ε</span>
+            <span class="muted">número pequeno = posição na entrada</span>
+          </div>
+        </div>
+        <div id="tree" class="tree-wrap"></div>
+      </section>
+    </section>
+
+    <!-- Execução -->
+    <aside class="col right">
+      <section class="card">
+        <h2>Execução</h2>
+        <label class="field">Sentença de entrada
+          <input id="sentence" type="text" autocomplete="off" spellcheck="false" placeholder="vazio = sentença vazia (ε)">
+          <span id="sentence-error" class="error hidden"></span>
+        </label>
+        <div id="suggest" class="suggest"></div>
+        <div class="controls">
+          <button id="btn-start" class="btn primary">Iniciar</button>
+          <button id="btn-back" class="btn" title="Passo anterior (←)">Voltar</button>
+          <button id="btn-step" class="btn" title="Próximo passo (→)">Passo</button>
+          <button id="btn-play" class="btn">Auto</button>
+          <button id="btn-all" class="btn" title="Executa até o final">Executar tudo</button>
+          <button id="btn-reset" class="btn ghost">Reiniciar</button>
+        </div>
+        <label class="speed">Velocidade <input id="speed" type="range" min="1" max="10" value="5"></label>
+
+        <div id="result" class="result hidden" role="status"></div>
+        <div id="tape" class="tape" aria-label="Fita de entrada"></div>
+
+        <dl class="facts">
+          <dt>Passo</dt><dd id="f-step">—</dd>
+          <dt>Estado atual</dt><dd id="f-current">—</dd>
+          <dt>Estados possíveis</dt><dd id="f-possible">—</dd>
+          <dt>Entrada</dt><dd id="f-input">—</dd>
+          <dt id="f-closure-t">Fecho-ε inicial</dt><dd id="f-closure">—</dd>
+        </dl>
+        <p id="step-note" class="step-note"></p>
+      </section>
+
+      <section class="card grow">
+        <h2>Caminhos de execução <span id="paths-count" class="muted"></span></h2>
+        <ol id="paths" class="paths"></ol>
+        <p id="paths-empty" class="hint">Inicie a execução para ver os caminhos.</p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Diálogo: editar transições entre dois estados -->
+  <dialog id="dlg-edge">
+    <form method="dialog" id="dlg-form">
+      <h3 id="dlg-title">Transições</h3>
+      <p class="hint">Marque os símbolos que levam de um estado ao outro.</p>
+      <div id="dlg-chips" class="chips"></div>
+      <div class="dlg-actions">
+        <button value="remove" class="btn danger" id="dlg-remove">Remover tudo</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="btn" formnovalidate>Cancelar</button>
+        <button value="ok" class="btn primary" id="dlg-ok">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script src="js/automaton.js"></script>
+  <script src="js/execution.js"></script>
+  <script src="js/json.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
